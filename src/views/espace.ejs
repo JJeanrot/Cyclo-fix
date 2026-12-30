@@ -1,0 +1,6 @@
+<%- include('partiels/haut', { titre: 'Mon compte' }) %>
+<h1><%= client.prenom %> <%= client.nom %></h1>
+<p>Email : <%= client.email %></p>
+<p>Compte créé le <%= client.cree_le.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' }) %></p>
+<p><a href="/mot-de-passe">Changer mon mot de passe</a></p>
+<%- include('partiels/bas') %>

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import argon2 from 'argon2';
-import { creerClient } from '../donnees/clients.js';
+import { creerClient, trouverParEmail, trouverParId } from '../donnees/clients.js';
+import { exigerConnexion } from '../middlewares/auth.js';
 
 const router = Router();
 const texte = (v) => (typeof v === 'string' ? v : '');
@@ -45,6 +46,39 @@ router.post('/inscription', async (req, res, next) => {
     req.session.connecteLe = Date.now();
     res.redirect('/espace');
   });
+});
+
+const fauxHash = await argon2.hash('mot-de-passe-factice');
+
+router.get('/connexion', (req, res) => {
+  res.render('connexion', { erreur: null, email: '' });
+});
+
+router.post('/connexion', async (req, res, next) => {
+  const email = texte(req.body?.email).trim().toLowerCase();
+  const client = await trouverParEmail(email);
+  const valide = await argon2.verify(
+    client?.mot_de_passe_hash ?? fauxHash, texte(req.body?.motDePasse));
+
+  if (!client || !valide) {
+    return res.status(401).render('connexion',
+      { erreur: 'Email ou mot de passe incorrect.', email });
+  }
+
+  const retour = req.session.retour; // à lire avant regenerate
+  req.session.regenerate((err) => {
+    if (err) return next(err);
+    req.session.clientId = client.id;
+    req.session.connecteLe = Date.now();
+    const interne = retour?.startsWith('/') && !retour.startsWith('//');
+    res.redirect(interne ? retour : '/espace');
+  });
+});
+
+router.get('/espace', exigerConnexion, async (req, res) => {
+  const client = await trouverParId(req.session.clientId);
+  res.set('Cache-Control', 'no-store'); // pas de page gardée par le navigateur
+  res.render('espace', { client });
 });
 
 export default router;

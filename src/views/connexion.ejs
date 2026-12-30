@@ -1,0 +1,10 @@
+<%- include('partiels/haut', { titre: 'Se connecter' }) %>
+<h1>Se connecter</h1>
+<% if (erreur) { %><p role="alert"><%= erreur %></p><% } %>
+<form method="post" action="/connexion">
+  <label>Email <input type="email" name="email" value="<%= email %>" autocomplete="username" required></label>
+  <label>Mot de passe <input type="password" name="motDePasse" autocomplete="current-password" required></label>
+  <button>Se connecter</button>
+</form>
+<p><a href="/mot-de-passe-oublie">Mot de passe oublié</a></p>
+<%- include('partiels/bas') %>

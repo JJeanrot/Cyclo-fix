@@ -8,3 +8,15 @@ export async function creerClient({ prenom, nom, email, hash }) {
   );
   return rows[0].id;
 }
+
+export async function trouverParEmail(email) {
+  const { rows } = await pool.query(
+    'SELECT id, mot_de_passe_hash FROM clients WHERE email = $1', [email]);
+  return rows[0];
+}
+
+export async function trouverParId(id) {
+  const { rows } = await pool.query(
+    'SELECT prenom, nom, email, cree_le FROM clients WHERE id = $1', [id]);
+  return rows[0];
+}
