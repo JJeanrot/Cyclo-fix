@@ -1,0 +1,16 @@
+<%- include('partiels/haut', { titre: 'Créer un compte' }) %>
+<h1>Créer un compte</h1>
+<% for (const erreur of erreurs) { %>
+  <p role="alert"><%= erreur %></p>
+<% } %>
+<form method="post" action="/inscription">
+  <label>Prénom <input name="prenom" value="<%= valeurs.prenom %>" required></label>
+  <label>Nom <input name="nom" value="<%= valeurs.nom %>" required></label>
+  <label>Email <input type="email" name="email" value="<%= valeurs.email %>" required></label>
+  <label>Mot de passe (10 caractères minimum, dont un chiffre)
+    <input type="password" name="motDePasse" autocomplete="new-password" required></label>
+  <label>Confirmez le mot de passe
+    <input type="password" name="confirmation" autocomplete="new-password" required></label>
+  <button>Créer mon compte</button>
+</form>
+<%- include('partiels/bas') %>

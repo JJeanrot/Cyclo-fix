@@ -3,6 +3,7 @@ import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
+import comptes from './routes/comptes.js';
  
 for (const nom of ['PGHOST', 'PGPORT', 'PGUSER', 'PGPASSWORD', 'PGDATABASE', 'SESSION_SECRET', 'CLE_COMPTOIR']) {
   if (!process.env[nom]) {
@@ -23,6 +24,11 @@ if (production) app.set('trust proxy', 1);
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
  
+app.use((req, res, next) => {
+  console.log(req.method, req.originalUrl);
+  next();
+});
+
 // Protection CSRF : refuse les envois venant d'un autre site
 app.use((req, res, next) => {
   const origine = req.get('origin');
@@ -54,6 +60,9 @@ app.use((req, res, next) => {
  
 app.get('/', (req, res) => res.render('accueil'));
  
+// Router
+app.use(comptes);
+
 app.use((req, res) => res.status(404).send('Page introuvable.'));
 app.use((err, req, res, next) => {
   console.error(err);
