@@ -20,3 +20,25 @@ export async function trouverParId(id) {
     'SELECT prenom, nom, email, cree_le FROM clients WHERE id = $1', [id]);
   return rows[0];
 }
+
+export async function trouverHash(id) {
+  const { rows } = await pool.query(
+    'SELECT mot_de_passe_hash FROM clients WHERE id = $1', [id]);
+  return rows[0]?.mot_de_passe_hash;
+}
+
+// Change le mot de passe et ferme toutes les sessions du client
+export async function changerMotDePasse(id, hash) {
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    await db.query('UPDATE clients SET mot_de_passe_hash = $1 WHERE id = $2', [hash, id]);
+    await db.query("DELETE FROM session WHERE sess->>'clientId' = $1", [String(id)]);
+    await db.query('COMMIT');
+  } catch (err) {
+    await db.query('ROLLBACK');
+    throw err;
+  } finally {
+    db.release();
+  }
+}
