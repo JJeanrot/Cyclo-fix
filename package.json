@@ -1,0 +1,27 @@
+{
+  "name": "cyclofix-espace-client",
+  "version": "1.0.0",
+  "description": "Espace client de l'atelier Cyclo'Fix : comptes clients",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "db:init": "node --env-file=.env scripts/init-db.js",
+    "db:seed": "node --env-file=.env scripts/seed.js"
+  },
+  "dependencies": {
+    "argon2": "^0.45.3",
+    "connect-pg-simple": "^10.0.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
+
