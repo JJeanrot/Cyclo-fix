@@ -1,0 +1,14 @@
+<%- include('partiels/haut', { titre: 'Saisir le code' }) %>
+<h1>Nouveau mot de passe</h1>
+<% if (demande) { %>
+  <p role="status">Si un compte existe avec cet email, un code a été créé. Appelez-nous au 03 84 00 00 00.</p>
+<% } %>
+<% for (const erreur of erreurs) { %><p role="alert"><%= erreur %></p><% } %>
+<form method="post" action="/code">
+  <label>Email <input type="email" name="email" value="<%= email %>" required></label>
+  <label>Code à 6 chiffres <input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required></label>
+  <label>Nouveau mot de passe <input type="password" name="nouveau" autocomplete="new-password" required></label>
+  <label>Confirmez <input type="password" name="confirmation" autocomplete="new-password" required></label>
+  <button>Changer le mot de passe</button>
+</form>
+<%- include('partiels/bas') %>

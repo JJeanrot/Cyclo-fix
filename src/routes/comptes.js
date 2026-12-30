@@ -51,7 +51,8 @@ router.post('/inscription', async (req, res, next) => {
 const fauxHash = await argon2.hash('mot-de-passe-factice');
 
 router.get('/connexion', (req, res) => {
-  const message = req.query.deconnecte ? 'Vous êtes déconnecté' : null;
+  const message = req.query.change ? 'Mot de passe changé, connectez-vous.'
+  : req.query.deconnecte ? 'Vous êtes déconnecté' : null;
   res.render('connexion', { erreur: null, email: '', message });
 });
 

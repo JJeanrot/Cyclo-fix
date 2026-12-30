@@ -1,0 +1,7 @@
+<%- include('partiels/haut', { titre: 'Mot de passe oublié' }) %>
+<h1>Mot de passe oublié</h1>
+<form method="post" action="/mot-de-passe-oublie">
+  <label>Email <input type="email" name="email" required></label>
+  <button>Demander un code</button>
+</form>
+<%- include('partiels/bas') %>
