@@ -51,7 +51,8 @@ router.post('/inscription', async (req, res, next) => {
 const fauxHash = await argon2.hash('mot-de-passe-factice');
 
 router.get('/connexion', (req, res) => {
-  res.render('connexion', { erreur: null, email: '' });
+  const message = req.query.deconnecte ? 'Vous êtes déconnecté' : null;
+  res.render('connexion', { erreur: null, email: '', message });
 });
 
 router.post('/connexion', async (req, res, next) => {
@@ -79,6 +80,14 @@ router.get('/espace', exigerConnexion, async (req, res) => {
   const client = await trouverParId(req.session.clientId);
   res.set('Cache-Control', 'no-store'); // pas de page gardée par le navigateur
   res.render('espace', { client });
+});
+
+router.post('/deconnexion', (req, res, next) => {
+  req.session.destroy((err) => {      // supprime la session dans la base
+    if (err) return next(err);
+    res.clearCookie('cyclofix.sid');
+    res.redirect('/connexion?deconnecte=1');
+  });
 });
 
 export default router;

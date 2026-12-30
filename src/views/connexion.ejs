@@ -1,5 +1,6 @@
 <%- include('partiels/haut', { titre: 'Se connecter' }) %>
 <h1>Se connecter</h1>
+<% if (locals.message) { %><p role="status"><%= locals.message %></p><% } %>
 <% if (erreur) { %><p role="alert"><%= erreur %></p><% } %>
 <form method="post" action="/connexion">
   <label>Email <input type="email" name="email" value="<%= email %>" autocomplete="username" required></label>

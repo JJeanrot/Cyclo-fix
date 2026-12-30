@@ -50,14 +50,17 @@ app.use(session({
  
 // 2 h maximum après la connexion, même si le client navigue
 app.use((req, res, next) => {
+  const suite = () => {
+    res.locals.connecte = Boolean(req.session.clientId);
+    next();
+  };
   const { clientId, connecteLe } = req.session;
   if (clientId && Date.now() - connecteLe >= DEUX_HEURES) {
-    return req.session.destroy((err) => (err ? next(err) : res.redirect('/connexion')));
+    return req.session.regenerate((err) => (err ? next(err) : suite()));
   }
-  res.locals.connecte = Boolean(clientId);
-  next();
-});
- 
+  suite();
+}); 
+
 app.get('/', (req, res) => res.render('accueil'));
  
 // Router
