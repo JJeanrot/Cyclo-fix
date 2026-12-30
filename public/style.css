@@ -1,0 +1,4 @@
+body { font-family: sans-serif; margin: 0 auto; max-width: 32rem; padding: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+input, button { font-size: 1rem; padding: .5rem; }
+main input { display: block; width: 100%; box-sizing: border-box; margin-bottom: 1rem; }

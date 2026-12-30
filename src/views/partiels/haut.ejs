@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= locals.titre || "Cyclo'Fix" %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+  <a href="/">Cyclo'Fix</a>
+  <% if (connecte) { %>
+    <a href="/espace">Mon compte</a>
+    <form method="post" action="/deconnexion"><button>Se déconnecter</button></form>
+  <% } else { %>
+    <a href="/connexion">Se connecter</a>
+    <a href="/inscription">Créer un compte</a>
+  <% } %>
+</nav>
+<main>

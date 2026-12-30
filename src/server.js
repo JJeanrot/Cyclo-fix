@@ -30,6 +30,8 @@ app.use((req, res, next) => {
   if (URL.canParse(origine) && new URL(origine).host === req.get('host')) return next();
   res.status(403).send('Requête refusée.');
 });
+
+app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
  
 app.use(session({
   name: 'cyclofix.sid',
