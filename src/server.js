@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
 import comptes from './routes/comptes.js';
 import motDePasse from './routes/motDePasse.js';
+import swaggerUi from 'swagger-ui-express';
+import outilKarim from './routes/outilKarim.js';
+import documentation from './openapi.js';
  
 for (const nom of ['PGHOST', 'PGPORT', 'PGUSER', 'PGPASSWORD', 'PGDATABASE', 'SESSION_SECRET', 'CLE_COMPTOIR']) {
   if (!process.env[nom]) {
@@ -67,6 +70,9 @@ app.get('/', (req, res) => res.render('accueil'));
 // Router
 app.use(comptes);
 app.use(motDePasse);
+
+app.use(outilKarim);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(documentation));
 
 app.use((req, res) => res.status(404).send('Page introuvable.'));
 app.use((err, req, res, next) => {
